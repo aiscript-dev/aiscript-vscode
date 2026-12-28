@@ -176,6 +176,25 @@
 				}
 			]
 		},
+		"template-expression": {
+			"patterns": [
+				{
+					"begin": "\\{",
+					"end": "\\}",
+					"patterns": [
+						{
+							"include": "#template-expression"
+						}
+					]
+				},
+				{
+					"include": "#syntax"
+				},
+				{
+					"include": "#template-strings"
+				}
+			]
+		},
 		"template-strings": {
 			"patterns": [
 				{
@@ -213,7 +232,7 @@
 							},
 							"patterns": [
 								{
-									"include": "#syntax"
+									"include": "#template-expression"
 								}
 							]
 						},
